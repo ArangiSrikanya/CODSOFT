@@ -1,0 +1,62 @@
+class todolist:
+def_init__(self):
+self.tasks=[]
+
+def add_task(self,task):
+"""add a new task."""
+self.tasks.append({"task":task,"done":false})
+
+def view_tasks(self):
+"""display all taks wiwth status."""
+if not self.tasks:
+print("no tasks found.")
+return
+for i,t in enumerate(Self.tasks,1):
+status=:done"if t["done"]else"not done"
+print(f"{i}.{t['task']}-{status]")
+
+def mark_done(self,index):
+"""maeks a task as done."""
+if 0<=index<len(self.tasks):
+self.tasks[index]["sone"]=true
+
+def delete_task(self,indx):
+"""delete a task by index."""
+if 0<=index<len(self.tasks):
+self.tasks.pop(index)
+
+
+def menu():
+todo=todolist()
+while true:
+print("\n---to do list menu---")
+print("1.view taks")
+print("2.add task")
+print("3.mark task as done")
+print("4.delete task")
+print("5.exit")
+
+choice=input("enter choice:")
+
+if choice =="1":
+todo.view_tasks()
+elif choice=="2":
+task=inout("enter new task:")
+todo.add_task(task)
+elif choice=="3":
+todo.view_tasks()
+idx=int(input("enter task number to marks di=one:"))-1
+todo.marks_done(idx)
+elif choice=="4":
+todo.view_tasks()
+idx=int(input("eb=nter task number to delete:"))-1
+todo.delete_task(idx)
+elif choice=="5":
+print("goodbye")
+break
+else:
+print("invalid choice.try again.:)
+
+
+if __name__=="__main__":
+menu()
